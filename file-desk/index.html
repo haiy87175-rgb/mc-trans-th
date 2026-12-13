@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>我的项目工作台</title>
+    <link rel="stylesheet" href="/desk.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/">我的工作台<small>PERSONAL WORKSPACE</small></a>
+      <form id="search">
+        <input
+          id="query"
+          aria-label="全局搜索"
+          placeholder="搜索项目、文件名或路径…"
+        /><button>搜索</button>
+      </form>
+      <button id="scan">更新索引</button>
+    </header>
+    <div class="layout">
+      <nav>
+        <button data-view="home" class="active">工作空间</button
+        ><button data-view="favorite">常用资料</button
+        ><button data-view="all">全部资料</button
+        ><small id="status">读取索引中</small>
+      </nav>
+      <main>
+        <div class="intro">
+          <p>正在进行 / WORK IN PROGRESS</p>
+          <h1 id="heading">今天，从哪个项目开始？</h1>
+        </div>
+        <div id="home">
+          <div class="section-head">
+            <h2>我的项目</h2>
+            <span>已固定的项目优先</span>
+          </div>
+          <div id="projects"></div>
+          <div class="section-head">
+            <h2>目录概览</h2>
+            <button id="inbox">查看全部 →</button>
+          </div>
+          <div class="inbox">
+            <strong>IN</strong>
+            <div>
+              <h3>索引范围</h3>
+              <p id="inboxCount">读取中</p>
+            </div>
+          </div>
+        </div>
+        <div id="detail" hidden>
+          <div class="section-head">
+            <button id="back">← 返回工作空间</button
+            ><span id="resultCount"></span>
+          </div>
+          <div id="progressBox" hidden>
+            <label for="progressText">项目进展</label>
+            <div class="edit">
+              <input
+                id="progressText"
+                placeholder="记录当前进度或下一步"
+              /><button id="saveProgress">保存</button>
+            </div>
+          </div>
+          <div id="filters">
+            <button data-type="" class="active">全部</button
+            ><button data-type="docs">论文与文档</button
+            ><button data-type="data">数据</button
+            ><button data-type="code">代码</button
+            ><button data-type="images">图片</button
+            ><button data-type="video">视频</button>
+          </div>
+          <div id="resources"></div>
+          <div class="pagination">
+            <button id="prev">← 上一页</button
+            ><button id="next">下一页 →</button>
+          </div>
+        </div>
+      </main>
+      <aside>
+        <div class="section-head">
+          <h2>手边的事</h2>
+          <span id="todoCount"></span>
+        </div>
+        <form id="todoForm" class="edit">
+          <input
+            id="todoInput"
+            placeholder="添加一件待办"
+            aria-label="待办内容"
+          /><button aria-label="添加待办">＋</button>
+        </form>
+        <div id="todos"></div>
+        <div class="section-head notes-head">
+          <h2>工作随记</h2>
+          <span>LOCAL NOTES</span>
+        </div>
+        <textarea
+          id="noteInput"
+          placeholder="记下今天的进展、想法或文件位置…"
+          aria-label="工作记录"
+        ></textarea
+        ><button id="saveNote" class="primary">保存记录</button>
+        <div id="notes"></div>
+      </aside>
+    </div>
+    <div id="toast" role="status"></div>
+    <script src="/desk.js"></script>
+  </body>
+</html>
